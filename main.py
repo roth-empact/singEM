@@ -144,12 +144,12 @@ def main(simFile, verbose):
 
               portV_all[:, port_idx, :] = portV.T
             
-            # Calculate output surface integrals for portMatrix mode
-            if connLists["outP"]["num"] > 0:
-              resDict["outInts"][port_idx] = post.getOutInts_tets_loop(x, connLists, matStruct, basisMaps, singEleLists, connLists["outP"], \
-                                                                        probP["2DIntOrder"], probP["bOrder"], probP["sOrder"], probP["bOrder_long"], \
-                                                                        probP["sOrder_long"], meshStats["N_tet"], simType, \
-                                                                        matStruct["K1"].shape[0], "FD", numProcs, freqs=freqs)
+              # Calculate output surface integrals for portMatrix mode
+              if connLists["outP"]["num"] > 0:
+                resDict["outInts"][port_idx] = post.getOutInts_tets_loop(x, connLists, matStruct, basisMaps, singEleLists, connLists["outP"], \
+                                                                          probP["2DIntOrder"], probP["bOrder"], probP["sOrder"], probP["bOrder_long"], \
+                                                                          probP["sOrder_long"], meshStats["N_tet"], simType, \
+                                                                          matStruct["K1"].shape[0], "FD", numProcs, freqs=freqs)
               
             sMats = np.zeros((numPorts, numPorts, len(freqs)), dtype=np.complex128)
             for ii in range(len(freqs)):
