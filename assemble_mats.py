@@ -850,8 +850,7 @@ def getPortInts(portList, portEdgeList, portFaceList, nodeList, vecEdgeMap, vecF
       vecVals = edgeValsTri[edgeInd]
 
       # Integrate the basis function over the triangle and store the result
-      if np.all(portP["normal"] == [0, 0, 1]): # If not normal to z, rotate the coordinates to allow integration in the xy plane
-        vecInts[triNum, edgeInd] = q.gauss_quadrature_trisimp(coords[0,:], coords[1,:], coords[2,:], vecVals @ xDir)
+      vecInts[triNum, edgeInd] = q.gauss_quadrature_trisimp(coords[0,:], coords[1,:], coords[2,:], vecVals @ xDir)
 
       voltVecVals[vecInd] = -vecInts[triNum, edgeInd] / portP["width"]
       voltVecInds[vecInd] = colVal

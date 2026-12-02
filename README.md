@@ -251,8 +251,6 @@ Here, we demonstrate how to perform a driven simulation using a microstrip trans
     "meshFile": "./Meshes/Microstrips/microstrip.msh", 
     "outBC": "PEC",
     "bOrder": 2, # Using 2nd order basis functions for higher accuracy   
-    "portMatrix": false # Flag indicating whether to simulate driving from all ports (true)
-                        # or from only a single port (false). If false, uses settings from the geometry file
   },
      
   "solveP": {

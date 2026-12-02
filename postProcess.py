@@ -466,7 +466,7 @@ def getOutInts_tets(x, connLists, outList, outEdgeList, outFaceList, outTetList,
 
           # Calculate triangle area
           p1, p2, p3 = triCoords
-          triArea = np.sqrt(
+          triArea = 2*np.sqrt(
             ((p1[1] - p3[1]) * (p2[2] - p3[2]) - (p2[1] - p3[1]) * (p1[2] - p3[2]))** 2
             + ((p1[0] - p3[0]) * (p2[2] - p3[2]) - (p2[0] - p3[0]) * (p1[2] - p3[2]))**2
             + ((p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1]))**2
@@ -546,7 +546,7 @@ def getOutInts_tets(x, connLists, outList, outEdgeList, outFaceList, outTetList,
                     continue
 
                   intVal3D += outP[f"{ii}"]["thickness"]*ep0*outP[f"{ii}"]["epr"]\
-                              *triArea*np.sum(gradProducts*curFaceIntMat[:,mm,nn])*x[ind_m,jj]*np.conj(x[ind_n,jj])
+                              *2*triArea*np.sum(gradProducts*curFaceIntMat[:,mm,nn])*x[ind_m,jj]*np.conj(x[ind_n,jj])
               
               if np.isnan(intVal3D):
                 singEdgeNums = singEleLists["tetSingEdgeList"][tetInd]

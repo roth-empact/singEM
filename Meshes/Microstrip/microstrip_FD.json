@@ -8,8 +8,7 @@
     "geomFile": "./Meshes/Microstrip/microstrip.json",
     "meshFile": "./Meshes/Microstrip/microstrip.msh",
     "outBC": "PEC",
-    "bOrder": 2,
-    "portMatrix": false
+    "bOrder": 2
   },
   "solveP": {
     "pkg": "PETSc"

@@ -126,7 +126,8 @@ def main(simFile, verbose):
             print(f"portMatrix mode: {numPorts} ports")
             
             portV_all = np.zeros((numPorts, numPorts, len(freqs)), dtype=np.complex128)
-            x_ref = np.zeros((len(matStruct["f"]), numPorts), dtype=np.complex128) # Solutions at the reference frequency for AMR 
+            if connLists["outP"]["num"] > 0:
+              resDict["outInts"] = np.zeros((numPorts, len(freqs), connLists["outP"]["num"]), dtype=np.complex128)
             
             for port_idx in range(numPorts):
               print(f"Solving port {port_idx+1}/{numPorts}...")
@@ -140,34 +141,24 @@ def main(simFile, verbose):
               qubitV = post.getPortVoltages(x, basisMaps["qubitVoltVecInds"], basisMaps["qubitVoltVecVals"], \
                                             basisMaps["qubitVoltScalInds"], basisMaps["qubitVoltScalVals"], matStruct["K1"].shape[0], \
                                             connLists["qubitP"], simType, "FD", freqs=freqs)
-              
-              # Save solution for AMR
-              if 1: # TODO: Add option for dynamic selection of refinement index
-                # Select a port other than the driving one to determine the reference frequency from
-                if port_idx == 1:
-                  refPort = 0
-                else:
-                  refPort = 1
-                probP["refFreqInd"] = np.argmax(np.abs(portV[:,refPort]))
-              x_ref[:,port_idx] = x[:,probP["refFreqInd"]]
 
               portV_all[:, port_idx, :] = portV.T
             
             # Calculate output surface integrals for portMatrix mode
             if connLists["outP"]["num"] > 0:
-              resDict["outInts"] = post.getOutInts_tets_loop(x, connLists, basisMaps, singEleLists, connLists["outP"], \
-                                                             probP["2DIntOrder"], probP["bOrder"], probP["sOrder"], probP["bOrder_long"], probP["sOrder_long"], meshStats["N_tet"], simType, \
-                                                             matStruct["K1"].shape[0], "FD", numProcs, freqs=freqs)
+              resDict["outInts"][port_idx] = post.getOutInts_tets_loop(x, connLists, matStruct, basisMaps, singEleLists, connLists["outP"], \
+                                                                        probP["2DIntOrder"], probP["bOrder"], probP["sOrder"], probP["bOrder_long"], \
+                                                                        probP["sOrder_long"], meshStats["N_tet"], simType, \
+                                                                        matStruct["K1"].shape[0], "FD", numProcs, freqs=freqs)
               
             sMats = np.zeros((numPorts, numPorts, len(freqs)), dtype=np.complex128)
             for ii in range(len(freqs)):
               sMats[:,:,ii] = post.zMatToS(portV_all[:,:,ii])
-              # sMats[:,:,ii] = post.getSParams(connLists["portP"], portV_all[:,:,ii])
             
             if outP["saveV"]:
               resDict["portV"] = portV_all
             if outP["saveS"]:
-              resDict["sMats"] = sMats
+              resDict["portS"] = sMats
             
             if verbose:
               print(f"\nSimulation Results:")
@@ -175,10 +166,17 @@ def main(simFile, verbose):
                 print(f"Current frequency: {(freqs[ii]/1e9):.5f} GHz")
                 for portNum in range(numPorts):
                   for excNum in range(numPorts):
-                    print(f"Voltage at port {portNum} (exc {excNum}): {portV_all[portNum, excNum, ii]:.5f} V")
+                    print(f"Voltage at port {portNum} (excitation at port {excNum}): {portV_all[portNum, excNum, ii]:.5f} V")
+                    if connLists["outP"]["num"] > 0:
+                      for outNum in range(connLists["outP"]["num"]):
+                        curFieldType = connLists["outP"][f"{outNum}"]["fieldType"]
+                        curOutInt = resDict["outInts"][excNum,ii,outNum]
+                        print(f"Output surface {outNum} {curFieldType} integral: {curOutInt:.5e}")
+                        
                 if outP["saveS"]:
                   print(f"S11: {20*np.log10(np.abs(sMats[0,0,ii])):.5f} dB, S21: {20*np.log10(np.abs(sMats[1,0,ii])):.5f} dB")
                   print(f"S12: {20*np.log10(np.abs(sMats[0,1,ii])):.5f} dB, S22: {20*np.log10(np.abs(sMats[1,1,ii])):.5f} dB")
+                
           else:
             print("portMatrix mode enabled but no ports found!")
             
@@ -216,11 +214,6 @@ def main(simFile, verbose):
               portQ = post.getPortCharges(qVec, basisMaps["scalNodeMap"], connLists["nodeList"], connLists["portList"], connLists["portP"])
               voltQ = post.getPortCharges(qVec, basisMaps["scalNodeMap"], connLists["nodeList"], connLists["voltList"], connLists["voltP"])
               resDict["portQ"], resDict["voltQ"] = [portQ, voltQ]
-
-          # Save solution for AMR
-          if passNum != probP["maxAMR"]-1: # TODO: Add option for dynamic selection of refinement index
-            probP["refFreqInd"] = np.argmax(np.abs(portV[:,connLists["portP"]["num"]-1]))
-            x_ref = x[:,probP["refFreqInd"]].reshape((x.shape[0], 1)) # Solutions at the reference frequency for AMR
 
           if verbose:
             print(f"\nResults for pass {passNum}:")
@@ -391,7 +384,7 @@ if __name__ == "__main__":
                   description='Main wrapper for finite element simulations.')
   parser.add_argument('-f', '--simFile',
                       help=".json simulation file. See writeSimJSON() for format details.",
-                      default='./Meshes/Cavities/ridgedCavity_Eig.json')
+                      default='./Meshes/Qubit/qubit_FD.json')
   parser.add_argument('-v', '--verbose', 
                       help="Prints details about simulation status to the command line.",
                       action="store_true")

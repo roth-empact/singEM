@@ -363,7 +363,7 @@ def readSimJSON(filename):
     numProcs = cpu_count() # If a processor number is not provided, use all available CPUs
 
   if "portMatrix" not in data["probP"]:
-    data["probP"]["portMatrix"] = False
+    data["probP"]["portMatrix"] = True # Default to running simulations driving from all ports
 
   if "sOrder" not in data["probP"]:
     # If a singular basis function order isn't provided seperately, assume it's the same as the regular order
