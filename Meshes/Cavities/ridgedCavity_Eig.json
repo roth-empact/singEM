@@ -2,7 +2,7 @@
   "probP": {
     "type": "Eig",
     "numEig": 5,
-    "geomFile": "./Meshes/Cavities/ridgedCavity.json",
+    "geomFile": "./Meshes/Cavities/ridgedCavity_sing.json",
     "meshFile": "./Meshes/Cavities/ridgedCavity.msh",
     "bOrder": 1,
     "sOrder": 1

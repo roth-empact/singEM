@@ -128,11 +128,11 @@ Beginning matrix assembly
 Matrix assembly done, time elapsed = 9.196 s
 Finding eigenvalues
 5 eigenvalues found in 0.115 s.
-Eigenvalue 0: 24.55098+0.00000j GHz
-Eigenvalue 1: 32.42135+0.00000j GHz
-Eigenvalue 2: 35.28165+0.00000j GHz
-Eigenvalue 3: 35.36425+0.00000j GHz
-Eigenvalue 4: 37.98527+0.00000j GHz
+Eigenvalue 0: 24.87605+0.00000j GHz
+Eigenvalue 1: 32.82652+0.00000j GHz
+Eigenvalue 2: 35.74444+0.00000j GHz
+Eigenvalue 3: 35.83282+0.00000j GHz
+Eigenvalue 4: 38.73937+0.00000j GHz
 Total run time: 11.963 s
 ```
 
@@ -233,7 +233,7 @@ Once again, we can run the simulation as configured above using
 python main.py -f "./Meshes/Cavities/cavity_Eig.json"
 ```
 
-For eigenvalue 0, the singular basis functions give an eigenvalue of `31.02635 GHz`, giving a percent error of `2.32%` relative to the value of `31.76373 GHz` obtained using 2nd order functions on a dense mesh. If we remove the singular basis functions by changing "geomFile" in [ridgedCavity_Eig.json](./Meshes/Cavities/ridgedCavity_Eig.json), the resulting eigenvalue is `30.34435 GHz`, meaning the percent error is increased to `4.47%`. A more detailed comparison of the performance can be found in our publication on the singular functions [^1].
+For eigenvalue 0, the singular basis functions give an eigenvalue of `31.02635 GHz`, giving a percent error of `2.32%` relative to the value of `31.76373 GHz` obtained using 2nd order functions on a dense mesh. If we remove the singular basis functions by changing "geomFile" in [ridgedCavity_Eig.json](./Meshes/Cavities/ridgedCavity_Eig.json), the resulting eigenvalue is `30.58061 GHz`, meaning the percent error is increased to `3.72%`. A more detailed comparison of the performance can be found in our publication on the singular functions [^1].
 
 ## Microstrip (Driven Simulation)
 
