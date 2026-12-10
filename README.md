@@ -233,7 +233,7 @@ Once again, we can run the simulation as configured above using
 python main.py -f "./Meshes/Cavities/cavity_Eig.json"
 ```
 
-For eigenvalue 0, the singular basis functions give an eigenvalue of `31.02635 GHz`, giving a percent error of `2.32%` relative to the value of `31.76373 GHz` obtained using 2nd order functions on a dense mesh. If we remove the singular basis functions by changing "geomFile" in [ridgedCavity_Eig.json](./Meshes/Cavities/ridgedCavity_Eig.json), the resulting eigenvalue is `30.58061 GHz`, meaning the percent error is increased to `3.72%`. A more detailed comparison of the performance can be found in our publication on the singular functions [^1].
+For eigenvalue 0, the singular basis functions give an eigenvalue of `31.24650 GHz`, giving a percent error of `1.63%` relative to the value of `31.76373 GHz` obtained using 2nd order functions on a dense mesh. If we remove the singular basis functions by changing "geomFile" in [ridgedCavity_Eig.json](./Meshes/Cavities/ridgedCavity_Eig.json) to [ridgedCavity_sing.json](./Meshes/Cavities/ridgedCavity_sing.json), the resulting eigenvalue is `30.58061 GHz`, meaning the percent error is increased to `3.72%`. A more detailed comparison of the performance can be found in our publication on the singular functions [^1].
 
 ## Microstrip (Driven Simulation)
 
